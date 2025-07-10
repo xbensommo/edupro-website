@@ -1,0 +1,34 @@
+{
+  "name": "edupro-2025",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@headlessui/vue": "^1.7.23",
+    "@fullcalendar/daygrid": "^6.1.17",
+    "@fullcalendar/vue3": "^6.1.17",
+    "@tailwindcss/vite": "^4.1.7",
+    "chart.js": "^4.4.9",
+    "edupro-2025": "file:",
+    "firebase": "^11.8.1",
+    "html2pdf.js": "^0.10.3",
+    "path": "^0.12.7",
+    "pinia": "^3.0.2",
+    "swiper": "^11.2.8",
+    "uuid": "^11.1.0",
+    "vue": "^3.5.13",
+    "vue-chartjs": "^5.3.2",
+    "vue-router": "^4.5.1",
+    "vue3-carousel": "^0.15.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.3",
+    "tailwindcss": "^4.1.7",
+    "vite": "^6.3.5"
+  }
+}

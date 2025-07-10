@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "edupro-writer"
+  },
+  "targets": {
+    "edupro-writer": {
+      "hosting": {
+        "edupro-writer": [
+          "edupro-writer"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

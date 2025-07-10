@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPro Learning & Innovation Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#825E3F',
+                        secondary: '#835E41',
+                        accent: '#16232D',
+                        navy: {
+                            light: '#2c3e50',
+                            DEFAULT: '#1a2a3a',
+                            dark: '#0f172a',
+                        },
+                        gold: {
+                            light: '#d4af37',
+                            DEFAULT: '#b8860b',
+                            dark: '#996515',
+                        },
+                        pastelBlue: {
+                            light: '#b3d9ff',
+                            DEFAULT: '#99ccff',
+                            dark: '#66a3ff',
+                        }
+                    },
+                    fontFamily: {
+                        'playfair': ['"Playfair Display"', 'serif'],
+                        'inter': ['"Inter"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        .glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+        
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23825E3F' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .dark .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23825E3F' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        input:focus, select:focus {
+            box-shadow: 0 0 0 3px rgba(130, 94, 63, 0.2);
+        }
+        
+        .dark input:focus, .dark select:focus {
+            box-shadow: 0 0 0 3px rgba(153, 204, 255, 0.2);
+        }
+        
+        .progress-step {
+            transition: all 0.3s ease;
+        }
+        
+        .assignment-card {
+            transition: transform 0.2s ease;
+        }
+        
+        .assignment-card:hover {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-navy-dark text-gray-800 dark:text-gray-100 font-inter min-h-screen bg-pattern transition-colors duration-300">
+    <div class="absolute top-4 right-4 z-50">
+        <button id="darkModeToggle" class="p-2 rounded-full bg-white dark:bg-navy-dark shadow-md dark:shadow-navy-light/10">
+            <!-- Sun icon for dark mode -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-navy-dark dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon icon for light mode -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pastelBlue-light hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="container mx-auto px-4 py-8 md:py-16">
+        <!-- Logo and Branding -->
+        <div class="flex justify-center mb-8">
+            <div class="flex flex-col items-center">
+                <div class="flex items-center mb-2">
+                    <svg class="w-10 h-10 text-primary dark:text-gold-light" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                    </svg>
+                    <h1 class="text-3xl font-bold font-playfair ml-2 text-primary dark:text-gold-light">EduPro</h1>
+                </div>
+                <p class="text-sm text-gray-600 dark:text-gray-300">Learning & Innovation Center CC</p>
+            </div>
+        </div>
+
+        <!-- Auth Container -->
+        <div id="authContainer" class="max-w-4xl mx-auto">
+            <!-- Login Form (Default View) -->
+            <div id="loginForm" class="relative">
+                <div class="absolute inset-0 bg-gradient-to-br from-pastelBlue-light/30 to-navy-light/30 dark:from-navy-light/30 dark:to-navy-dark/50 rounded-2xl transform -rotate-1 scale-[1.02] z-0"></div>
+                <div class="glass rounded-xl p-8 md:p-12 relative z-10">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl md:text-4xl font-bold font-playfair text-navy-dark dark:text-white mb-2">Welcome Back</h2>
+                        <p class="text-gray-600 dark:text-gray-300">Login to your dashboard to continue your academic journey</p>
+                    </div>
+                    
+                    <form class="space-y-6">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email Address</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-0 focus:border-primary dark:focus:border-pastelBlue-light bg-white dark:bg-navy-dark/50 text-gray-900 dark:text-gray-100" placeholder="your@email.com" required>
+                        </div>
+                        
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Password</label>
+                                <button type="button" class="text-sm text-primary dark:text-pastelBlue-light hover:underline focus:outline-none">Forgot Password?</button>
+                            </div>
+                            <input type="password" id="password" name="password" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-0 focus:border-primary dark:focus:border-pastelBlue-light bg-white dark:bg-navy-dark/50 text-gray-900 dark:text-gray-100" placeholder="••••••••" required>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-primary dark:text-pastelBlue-light focus:ring-primary dark:focus:ring-pastelBlue-light border-gray-300 dark:border-gray-600 rounded">
+                            <label for="remember-me" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">Remember me</label>
+                        </div>
+                        
+                        <div>
+                            <button type="button" id="loginButton" class="w-full bg-primary hover:bg-primary/90 dark:bg-navy-light dark:hover:bg-navy text-white font-medium py-3 px-4 rounded-lg transition duration-300 shadow-md hover:shadow-lg flex items-center justify-center">
+                                <span>Login to Your Dashboard</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="mt-8 text-center">
+                        <p class="text-gray-600 dark:text-gray-300">Don't have an account? 
+                            <button id="showRegisterBtn" class="text-primary dark:text-pastelBlue-light hover:underline font-medium">Register Now</button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Form (Hidden by Default) -->
+            <div id="registerForm" class="hidden relative">
+                <div class="absolute inset-0 bg-gradient-to-br from-pastelBlue-light/30 to-navy-light/30 dark:from-navy-light/30 dark:to-navy-dark/50 rounded-2xl transform rotate-1 scale-[1.02] z-0"></div>
+                <div class="glass rounded-xl p-8 md:p-12 relative z-10">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl md:text-4xl font-bold font-playfair text-navy-dark dark:text-white mb-2">Create Your Account</h2>
+                        <p class="text-gray-600 dark:text-gray-300">Register to track your assignments, connect with consultants, and achieve academic success</p>
+                    </div>
+                    
+                    <!-- Registration Progress Steps -->
+                    <div class="flex justify-between mb-8 relative">
+                        <div class="absolute top-1/2 h-1 transform -translate-y-1/2 left-0 right-0 bg-gray-200 dark:bg-gray-700"></div>
+                        <div class="relative z-10 flex flex-col items-center">
+                            <div id="step1Indicator" class="w-8 h-8 rounded-full bg-primary dark:bg-pastelBlue-light text-white flex items-center justify-center font-medium">1</div>
+                            <span class="text-xs mt-1 font-medium text-primary dark:text-pastelBlue-light">Account</span>
+                        </div>
+                        <div class="relative z-10 flex flex-col items-center">
+                            <div id="step2Indicator" class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 flex items-center justify-center font-medium">2</div>
+                            <span class="text-xs mt-1 font-medium text-gray-500 dark:text-gray-400">Profile</span>
+                        </div>
+                        <div class="relative z-10 flex flex-col items-center">
+                            <div id="step3Indicator" class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 flex items-center justify-center font-medium">3</div>
+                            <span class="text-xs mt-1 font-medium text-gray-500 dark:text-gray-400">Complete</span>
+                        </div>
+                    </div>
+                    
+                    <form id="registrationForm" class="space-y-6">
+                        <!-- Step 1: Account Information -->
+                        <div id="step1" class="progress-step">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="firstName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-0 focus:border-primary dark:focus:border-pastelBlue-light bg-white dark:bg-navy-dark/50 text-gray-900 dark:text-gray-100" placeholder="John" required>
+                                </div>
+                                <div>
+                                    <label for="lastName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-0 focus:border-primary dark:focus:border-pastelBlue-light bg-white dark:bg-navy-dark/50 text-gray-900 dark:text-gray-100" placeholder="Doe" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <label for="regEmail" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email Address</label>
+                                <input type="email" id="regEmail" name="regEmail" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-0 focus:border-primary dark:focus:border-pastelBlue-light bg-white dark:bg-navy-dark/50 text-gray-900 dark:text-gray-100" placeholder="your@email.com" required>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <label for="regPassword" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+                                <input type="password" id="regPassword" name="regPassword" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-0 focus:border-primary dark:focus:border-pastelBlue-light bg-white dark:bg-navy-dark/50 text-gray-900 dark:text-gray-100" placeholder="••••••••" required>
+                                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Password must be at least 8 characters with a number and special character</p>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <label for="confirmPassword" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Confirm Password</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-0 focus:border-primary dark:focus:border-pastelBlue-light bg-white dark:bg-navy-dark/50 text-gray-900 dark:text-gray-100" placeholder="••••••••" required>
+                            </div>
+                            
+                            <div class="mt-6">
+                                <button type="button" id="step1NextBtn" class="w-full bg-primary hover:bg-primary/90 dark:bg-navy-light dark:hover:bg-navy text-white font-medium py-3 px-4 rounded-lg transition duration-300 shadow-md hover:shadow-lg flex items-center justify-center">
+                                    <span>Continue</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2: Profile Information -->
+                        <div id="step2" class="progress-step hidden">
+                            <div>
+                                <label for="institution" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Institution (Optional)</label>
+                                <input type="text" id="institution" name="institution" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-0 focus:border-primary dark:focus:border-pastelBlue-light bg-white dark:bg-navy-dark/50 text-gray-900 dark:text-gray-100" placeholder="University or School Name">
+                            </div>
+                            
+                            <div class="mt-4">
+                                <label for="fieldOfStudy" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Field of Study (Optional)</label>
+                                <select id="fieldOfStudy" name="fieldOfStudy" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-0 focus:border-primary dark:focus:border-pastelBlue-light bg-white dark:bg-navy-dark/50 text-gray-900 dark:text-gray-100">
+                                    <option value="">Select your field</option>
+                                    <option value="business">Business & Management</option>
+                                    <option value="engineering">Engineering</option>
+                                    <option value="humanities">Humanities</option>
+                                    <option value="science">Natural Sciences</option>
+                                    <option value="social">Social Sciences</option>
+                                    <option value="medicine">Medicine & Health</option>
+                                    <option value="arts">Arts & Design</option>
+                                    <option value="law">Law</option>
+                                    <option value="education">Education</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <label for="academicLevel" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Academic Level (Optional)</label>
+                                <select id="academicLevel" name="academicLevel" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-0 focus:border-primary dark:focus:border-pastelBlue-light bg-white dark:bg-navy-dark/50 text-gray-900 dark:text-gray-100">
+                                    <option value="">Select your level</option>
+                                    <option value="high_school">High School</option>
+                                    <option value="undergraduate">Undergraduate</option>
+                                    <option value="graduate">Graduate</option>
+                                    <option value="postgraduate">Postgraduate</option>
+                                    <option value="professional">Professional</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="h-4 w-4 text-primary dark:text-pastelBlue-light focus:ring-primary dark:focus:ring-pastelBlue-light border-gray-300 dark:border-gray-600 rounded">
+                                    <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">Subscribe to newsletter for academic tips and updates</span>
+                                </label>
+                            </div>
+                            
+                            <div class="flex space-x-4 mt-6">
+                                <button type="button" id="step2BackBtn" class="w-1/2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 font-medium py-3 px-4 rounded-lg transition duration-300 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M9.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L7.414 9H15a1 1 0 110 2H7.414l2.293 2.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span>Back</span>
+                                </button>
+                                <button type="button" id="step2NextBtn" class="w-1/2 bg-primary hover:bg-primary/90 dark:bg-navy-light dark:hover:bg-navy text-white font-medium py-3 px-4 rounded-lg transition duration-300 shadow-md hover:shadow-lg flex items-center justify-center">
+                                    <span>Continue</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Completion -->
+                        <div id="step3" class="progress-step hidden">
+                            <div class="text-center py-6">
+                                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 dark:bg-green-900 mb-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-600 dark:text-green-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-2xl font-bold font-playfair text-navy-dark dark:text-white mb-2">Almost Done!</h3>
+                                <p class="text-gray-600 dark:text-gray-300 mb-6">Please review your information before creating your account.</p>
+                                
+                                <div class="bg-white dark:bg-navy-dark/50 rounded-lg p-4 mb-6 text-left">
+                                    <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <div>
+                                            <p class="text-gray-500 dark:text-gray-400">Name</p>
+                                            <p class="font-medium text-gray-900 dark:text-white" id="summaryName">John Doe</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-gray-500 dark:text-gray-400">Email</p>
+                                            <p class="font-medium text-gray-900 dark:text-white" id="summaryEmail">john@example.com</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-gray-500 dark:text-gray-400">Institution</p>
+                                            <p class="font-medium text-gray-900 dark:text-white" id="summaryInstitution">University of Example</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-gray-500 dark:text-gray-400">Field of Study</p>
+                                            <p class="font-medium text-gray-900 dark:text-white" id="summaryField">Business & Management</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-6">
+                                    <label class="flex items-center justify-center">
+                                        <input type="checkbox" id="termsCheckbox" class="h-4 w-4 text-primary dark:text-pastelBlue-light focus:ring-primary dark:focus:ring-pastelBlue-light border-gray-300 dark:border-gray-600 rounded">
+                                        <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">I agree to the <a href="#" class="text-primary dark:text-pastelBlue-light hover:underline">Terms of Service</a> and <a href="#" class="text-primary dark:text-pastelBlue-light hover:underline">Privacy Policy</a></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="flex space-x-4">
+                                <button type="button" id="step3BackBtn" class="w-1/2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 font-medium py-3 px-4 rounded-lg transition duration-300 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M9.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L7.414 9H15a1 1 0 110 2H7.414l2.293 2.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span>Back</span>
+                                </button>
+                                <button type="button" id="createAccountBtn" class="w-1/2 bg-primary hover:bg-primary/90 dark:bg-navy-light dark:hover:bg-navy text-white font-medium py-3 px-4 rounded-lg transition duration-300 shadow-md hover:shadow-lg flex items-center justify-center">
+                                    <span>Create Account</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <div class="mt-8 text-center">
+                        <p class="text-gray-600 dark:text-gray-300">Already have an account? 
+                            <button id="showLoginBtn" class="text-primary dark:text-pastelBlue-light hover:underline font-medium">Login</button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard (Hidden by Default) -->
+            <div id="dashboard" class="hidden">
+                <div class="bg-white dark:bg-navy-dark shadow-lg rounded-xl overflow-hidden">
+                    <!-- Dashboard Header -->
+                    <div class="bg-gradient-to-r from-primary to-secondary dark:from-navy-light dark:to-navy p-6 md:p-8">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                            <div>
+                                <h2 class="text-white text-2xl md:text-3xl font-bold font-playfair">Welcome, <span id="userNameDisplay">John</span>!</h2>
+                                <p class="text-white/80 mt-1">Your academic journey continues here</p>
+                            </div>
+                            <div class="mt-4 md:mt-0 flex items-center">
+                                <button class="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg flex items-center transition duration-300 mr-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                    </svg>
+                                    New Assignment
+                                </button>
+                                <div class="relative">
+                                    <button class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition duration-300">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                                        </svg>
+                                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">3</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dashboard Content -->
+                    <div class="p-6">
+                        <!-- Assignment Tracker -->
+                        <div class="mb-8">
+                            <h3 class="text-xl font-bold font-playfair text-navy-dark dark:text-white mb-4">Assignment Tracker</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <!-- Completed Assignment -->
+                                <div class="assignment-card bg-white dark:bg-navy-light/10 border-l-4 border-green-500 rounded-lg p-4 shadow-md">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="font-medium text-gray-900 dark:text-white">Research Paper: Economics</h4>
+                                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Submitted on May 15, 2023</p>
+                                        </div>
+                                        <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 text-xs rounded-full">Completed</span>
+                                    </div>
+                                    <div class="mt-3 flex items-center">
+                                        <div class="flex items-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-500" viewBox="0 0 20 20" fill="currentColor">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                            </svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-500" viewBox="0 0 20 20" fill="currentColor">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                            </svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-500" viewBox="0 0 20 20" fill="currentColor">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                            </svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-500" viewBox="0 0 20 20" fill="currentColor">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                            </svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-500" viewBox="0 0 20 20" fill="currentColor">
+                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                            </svg>
+                                        </div>
+                                        <span class="text-sm text-gray-600 dark:text-gray-300 ml-2">Excellent</span>
+                                    </div>
+                                    <div class="mt-3">
+                                        <button class="text-sm text-primary dark:text-pastelBlue-light hover:underline">View Feedback</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- In-Review Assignment -->
+                                <div class="assignment-card bg-white dark:bg-navy-light/10 border-l-4 border-yellow-500 rounded-lg p-4 shadow-md">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="font-medium text-gray-900 dark:text-white">Literature Review</h4>
+                                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Submitted on May 28, 2023</p>
+                                        </div>
+                                        <span class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 text-xs rounded-full">In Review</span>
+                                    </div>
+                                    <div class="mt-3">
+                                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                            <div class="bg-yellow-500 h-2 rounded-full" style="width: 65%"></div>
+                                        </div>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Review in progress (65%)</p>
+                                    </div>
+                                    <div class="mt-3">
+                                        <button class="text-sm text-primary dark:text-pastelBlue-light hover:underline">Track Progress</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Overdue Assignment -->
+                                <div class="assignment-card bg-white dark:bg-navy-light/10 border-l-4 border-red-500 rounded-lg p-4 shadow-md">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="font-medium text-gray-900 dark:text-white">Case Study Analysis</h4>
+                                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Due on May 20, 2023</p>
+                                        </div>
+                                        <span class="px-2 py-1 bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300 text-xs rounded-full">Overdue</span>
+                                    </div>
+                                    <div class="mt-3">
+                                        <p class="text-sm text-red-600 dark:text-red-400">Overdue by 10 days</p>
+                                    </div>
+                                    <div class="mt-3">
+                                        <button class="text-sm text-primary dark:text-pastelBlue-light hover:underline">Request Extension</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Upload Area and Balance Summary -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Upload Area -->
+                            <div class="md:col-span-2">
+                                <h3 class="text-xl font-bold font-playfair text-navy-dark dark:text-white mb-4">Upload New Assignment</h3>
+                                <div class="bg-white dark:bg-navy-light/10 rounded-lg p-6 shadow-md">
+                                    <div class="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-6 text-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-12 w-12 text-gray-400 dark:text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                        </svg>
+                                        <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Drag and drop your files here, or <span class="text-primary dark:text-pastelBlue-light font-medium">browse</span></p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">Supported formats: PDF, DOCX, PPTX (Max 25MB)</p>
+                                    </div>
+                                    
+                                    <div class="mt-4">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <div class="flex items-center">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-500" viewBox="0 0 20 20" fill="currentColor">
+                                                    <path fill-rule="evenodd" d="M5 4v3H4a2 2 0 00-2 2v3a2 2 0 002 2h1v2a2 2 0 002 2h6a2 2 0 002-2v-2h1a2 2 0 002-2V9a2 2 0 00-2-2h-1V4a2 2 0 00-2-2H7a2 2 0 00-2 2zm8 0v3H7V4h6zm-5 7a1 1 0 100-2 1 1 0 000 2zm0 2a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                                                </svg>
+                                                <span class="ml-2 text-sm font-medium text-gray-700 dark:text-gray-300">Assignment_Draft.pdf</span>
+                                            </div>
+                                            <button class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                                    <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                            <div class="bg-primary dark:bg-pastelBlue-light h-2 rounded-full" style="width: 75%"></div>
+                                        </div>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Uploading... 75%</p>
+                                    </div>
+                                    
+                                    <div class="mt-6 flex items-center justify-between">
+                                        <div>
+                                            <label for="assignmentType" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Assignment Type</label>
+                                            <select id="assignmentType" class="text-sm rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-0 focus:border-primary dark:focus:border-pastelBlue-light bg-white dark:bg-navy-dark/50 text-gray-900 dark:text-gray-100 px-3 py-2">
+                                                <option value="essay">Essay</option>
+                                                <option value="research">Research Paper</option>
+                                                <option value="case">Case Study</option>
+                                                <option value="presentation">Presentation</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </div>
+                                        <button class="bg-primary hover:bg-primary/90 dark:bg-navy-light dark:hover:bg-navy text-white font-medium py-2 px-4 rounded-lg transition duration-300 text-sm">Submit Assignment</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Balance Summary -->
+                            <div>
+                                <h3 class="text-xl font-bold font-playfair text-navy-dark dark:text-white mb-4">Balance Summary</h3>
+                                <div class="bg-white dark:bg-navy-light/10 rounded-lg p-6 shadow-md">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <span class="text-gray-600 dark:text-gray-400">Current Balance</span>
+                                        <span class="text-2xl font-bold text-navy-dark dark:text-white">$350.00</span>
+                                    </div>
+                                    
+                                    <div class="space-y-3 mb-6">
+                                        <div class="flex items-center justify-between text-sm">
+                                            <span class="text-gray-600 dark:text-gray-400">Last Payment</span>
+                                            <span class="font-medium text-gray-900 dark:text-white">$150.00</span>
+                                        </div>
+                                        <div class="flex items-center justify-between text-sm">
+                                            <span class="text-gray-600 dark:text-gray-400">Payment Date</span>
+                                            <span class="font-medium text-gray-900 dark:text-white">May 10, 2023</span>
+                                        </div>
+                                        <div class="flex items-center justify-between text-sm">
+                                            <span class="text-gray-600 dark:text-gray-400">Next Due</span>
+                                            <span class="font-medium text-red-600 dark:text-red-400">June 10, 2023</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="space-y-3">
+                                        <button class="w-full bg-primary hover:bg-primary/90 dark:bg-navy-light dark:hover:bg-navy text-white font-medium py-2 px-4 rounded-lg transition duration-300 text-sm">Make Payment</button>
+                                        <button class="w-full bg-white hover:bg-gray-100 dark:bg-transparent dark:hover:bg-white/5 text-gray-800 dark:text-gray-200 font-medium py-2 px-4 rounded-lg border border-gray-300 dark:border-gray-600 transition duration-300 text-sm">View Invoices</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Notifications and Tips -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                            <!-- Notifications -->
+                            <div class="md:col-span-2">
+                                <h3 class="text-xl font-bold font-playfair text-navy-dark dark:text-white mb-4">Recent Notifications</h3>
+                                <div class="bg-white dark:bg-navy-light/10 rounded-lg shadow-md overflow-hidden">
+                                    <div class="p-4 border-b border-gray-200 dark:border-gray-700 bg-primary/5 dark:bg-navy-light/20">
+                                        <div class="flex items-start">
+                                            <div class="flex-shrink-0 bg-green-100 dark:bg-green-900/30 rounded-full p-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                            </div>
+                                            <div class="ml-3 flex-1">
+                                                <p class="text-sm font-medium text-gray-900 dark:text-white">Your assignment "Research Paper: Economics" has been graded</p>
+                                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">2 hours ago</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                                        <div class="flex items-start">
+                                            <div class="flex-shrink-0 bg-blue-100 dark:bg-blue-900/30 rounded-full p-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                                                </svg>
+                                            </div>
+                                            <div class="ml-3 flex-1">
+                                                <p class="text-sm font-medium text-gray-900 dark:text-white">New comment from Dr. Smith on your Literature Review</p>
+                                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Yesterday</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                                        <div class="flex items-start">
+                                            <div class="flex-shrink-0 bg-yellow-100 dark:bg-yellow-900/30 rounded-full p-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-600 dark:text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                            </div>
+                                            <div class="ml-3 flex-1">
+                                                <p class="text-sm font-medium text-gray-900 dark:text-white">Reminder: Case Study Analysis is overdue</p>
+                                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">2 days ago</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="p-4">
+                                        <button class="text-sm text-primary dark:text-pastelBlue-light hover:underline">View All Notifications</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Academic Tips -->
+                            <div>
+                                <h3 class="text-xl font-bold font-playfair text-navy-dark dark:text-white mb-4">Academic Tips</h3>
+                                <div class="bg-white dark:bg-navy-light/10 rounded-lg p-6 shadow-md">
+                                    <div class="mb-4">
+                                        <h4 class="font-medium text-navy-dark dark:text-white mb-2">Effective Research Strategies</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Learn how to efficiently gather and organize research materials for your academic papers.</p>
+                                        <a href="#" class="text-xs text-primary dark:text-pastelBlue-light hover:underline mt-1 inline-block">Read More</a>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <h4 class="font-medium text-navy-dark dark:text-white mb-2">Time Management for Students</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Discover techniques to balance your academic workload and personal commitments effectively.</p>
+                                        <a href="#" class="text-xs text-primary dark:text-pastelBlue-light hover:underline mt-1 inline-block">Read More</a>
+                                    </div>
+                                    
+                                    <div>
+                                        <h4 class="font-medium text-navy-dark dark:text-white mb-2">Academic Writing Excellence</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Tips for improving your writing style, structure, and argumentation in academic papers.</p>
+                                        <a href="#" class="text-xs text-primary dark:text-pastelBlue-light hover:underline mt-1 inline-block">Read More</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Assistant Modal (Hidden by Default) -->
+    <div id="aiAssistantModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-gray-900 bg-opacity-50 backdrop-blur-sm transition-opacity"></div>
+        <div class="absolute bottom-0 right-0 mb-6 mr-6 w-80 bg-white dark:bg-navy-dark rounded-lg shadow-xl overflow-hidden transition transform">
+            <div class="bg-primary dark:bg-navy-light p-4 flex items-center justify-between">
+                <div class="flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    <h3 class="ml-2 text-white font-medium">EduPro Assistant</h3>
+                </div>
+                <button id="closeAiAssistant" class="text-white hover:text-gray-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-4 h-64 overflow-y-auto">
+                <div class="flex items-start mb-4">
+                    <div class="flex-shrink-0 bg-primary/10 dark:bg-navy-light/20 rounded-full p-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary dark:text-pastelBlue-light" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div class="ml-3 bg-gray-100 dark:bg-gray-800 rounded-lg p-3 max-w-[80%]">
+                        <p class="text-sm text-gray-800 dark:text-gray-200">Hello! I'm your EduPro Assistant. How can I help you today?</p>
+                    </div>
+                </div>
+                <div class="flex items-start justify-end mb-4">
+                    <div class="bg-primary dark:bg-navy-light rounded-lg p-3 max-w-[80%]">
+                        <p class="text-sm text-white">How do I request an extension for my overdue assignment?</p>
+                    </div>
+                </div>
+                <div class="flex items-start mb-4">
+                    <div class="flex-shrink-0 bg-primary/10 dark:bg-navy-light/20 rounded-full p-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary dark:text-pastelBlue-light" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div class="ml-3 bg-gray-100 dark:bg-gray-800 rounded-lg p-3 max-w-[80%]">
+                        <p class="text-sm text-gray-800 dark:text-gray-200">To request an extension, click on the "Request Extension" link under your overdue assignment. You'll need to provide a reason for your request and a proposed new submission date. Your consultant will review your request and respond within 24 hours.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-200 dark:border-gray-700">
+                <div class="flex items-center">
+                    <input type="text" placeholder="Type your question..." class="flex-1 border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-0 focus:border-primary dark:focus:border-pastelBlue-light bg-white dark:bg-navy-dark/50 text-gray-900 dark:text-gray-100">
+                    <button class="ml-2 bg-primary hover:bg-primary/90 dark:bg-navy-light dark:hover:bg-navy text-white rounded-full p-2 focus:outline-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Assistant Trigger Button -->
+    <button id="showAiAssistant" class="fixed bottom-6 right-6 bg-primary hover:bg-primary/90 dark:bg-navy-light dark:hover:bg-navy text-white rounded-full p-3 shadow-lg z-40">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+    </button>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const htmlElement = document.documentElement;
+        
+        // Check for saved theme preference or use system preference
+        if (localStorage.getItem('theme') === 'dark' || 
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+        } else {
+            htmlElement.classList.remove('dark');
+        }
+        
+        darkModeToggle.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            
+            // Save preference
+            if (htmlElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Form Navigation
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const dashboard = document.getElementById('dashboard');
+        const showRegisterBtn = document.getElementById('showRegisterBtn');
+        const showLoginBtn = document.getElementById('showLoginBtn');
+        const loginButton = document.getElementById('loginButton');
+        
+        showRegisterBtn.addEventListener('click', () => {
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+        });
+        
+        showLoginBtn.addEventListener('click', () => {
+            registerForm.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+        });
+        
+        loginButton.addEventListener('click', () => {
+            loginForm.classList.add('hidden');
+            dashboard.classList.remove('hidden');
+            
+            // Set user name
+            const emailInput = document.getElementById('email');
+            const userNameDisplay = document.getElementById('userNameDisplay');
+            if (emailInput.value) {
+                const firstName = emailInput.value.split('@')[0];
+                userNameDisplay.textContent = firstName.charAt(0).toUpperCase() + firstName.slice(1);
+            }
+        });
+        
+        // Registration Steps
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const step1NextBtn = document.getElementById('step1NextBtn');
+        const step2NextBtn = document.getElementById('step2NextBtn');
+        const step2BackBtn = document.getElementById('step2BackBtn');
+        const step3BackBtn = document.getElementById('step3BackBtn');
+        const createAccountBtn = document.getElementById('createAccountBtn');
+        
+        const step1Indicator = document.getElementById('step1Indicator');
+        const step2Indicator = document.getElementById('step2Indicator');
+        const step3Indicator = document.getElementById('step3Indicator');
+        
+        step1NextBtn.addEventListener('click', () => {
+            step1.classList.add('hidden');
+            step2.classList.remove('hidden');
+            step1Indicator.classList.remove('bg-primary', 'dark:bg-pastelBlue-light');
+            step1Indicator.classList.add('bg-green-500', 'dark:bg-green-500');
+            step2Indicator.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-500', 'dark:text-gray-400');
+            step2Indicator.classList.add('bg-primary', 'dark:bg-pastelBlue-light', 'text-white');
+        });
+        
+        step2BackBtn.addEventListener('click', () => {
+            step2.classList.add('hidden');
+            step1.classList.remove('hidden');
+            step1Indicator.classList.add('bg-primary', 'dark:bg-pastelBlue-light');
+            step1Indicator.classList.remove('bg-green-500', 'dark:bg-green-500');
+            step2Indicator.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-500', 'dark:text-gray-400');
+            step2Indicator.classList.remove('bg-primary', 'dark:bg-pastelBlue-light', 'text-white');
+        });
+        
+        step2NextBtn.addEventListener('click', () => {
+            // Update summary information
+            const firstName = document.getElementById('firstName').value || 'John';
+            const lastName = document.getElementById('lastName').value || 'Doe';
+            const email = document.getElementById('regEmail').value || 'john@example.com';
+            const institution = document.getElementById('institution').value || 'Not specified';
+            const fieldOfStudy = document.getElementById('fieldOfStudy').options[document.getElementById('fieldOfStudy').selectedIndex].text || 'Not specified';
+            
+            document.getElementById('summaryName').textContent = `${firstName} ${lastName}`;
+            document.getElementById('summaryEmail').textContent = email;
+            document.getElementById('summaryInstitution').textContent = institution;
+            document.getElementById('summaryField').textContent = fieldOfStudy;
+            
+            step2.classList.add('hidden');
+            step3.classList.remove('hidden');
+            step2Indicator.classList.remove('bg-primary', 'dark:bg-pastelBlue-light');
+            step2<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9465f2353139517e',t:'MTc0ODM1MzQ1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
