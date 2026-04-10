@@ -128,7 +128,7 @@
 
 <script setup>
 import { reactive, ref } from 'vue';
-import { db } from '../firebase.js'
+import { db } from '@/firebase'
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 
 const form = reactive({

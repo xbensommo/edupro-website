@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>EduPro LIC | Custom Merch Designer</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Vue 3 Global -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <style>
+    /* ---------- GLOBAL DESIGN SYSTEM (unchanged UI/UX theme) ---------- */
+    :root {
+      --color-primary: #c9a03d;        /* legacy gold / academic accent */
+      --color-primary-light: #e0b85e;
+      --color-secondary: #0d1b2a;      /* deep navy / edupro dark */
+      --color-bg-canvas: #f6f5f2;
+      --color-text-muted: #4a5b6e;
+      --color-border-subtle: #e2e4e8;
+      --color-card-bg: #ffffff;
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--color-bg-canvas);
+      color: var(--color-secondary);
+      overflow-x: hidden;
+    }
+    .container-edu {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    @media (max-width: 768px) {
+      .container-edu { padding: 0 24px; }
+    }
+    /* typography & hero */
+    .hero-statement {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--color-secondary);
+    }
+    .italic {
+      font-style: italic;
+    }
+    /* interactive card (edu-card-interactive) */
+    .edu-card-interactive {
+      background: var(--color-card-bg);
+      transition: transform 0.4s var(--ease-expo), box-shadow 0.4s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .edu-card-interactive:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.12);
+    }
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-secondary);
+      font-weight: 700;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      border: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: #b48a2e;
+      transform: scale(0.98);
+    }
+    /* custom color picker rings */
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .color-dot.active {
+      border-color: var(--color-secondary);
+      transform: scale(1.15);
+      box-shadow: 0 0 0 2px white, 0 0 0 3px var(--color-primary);
+    }
+    /* logo placement badge */
+    .logo-preview-badge {
+      background: rgba(13,27,42,0.7);
+      backdrop-filter: blur(6px);
+      border-radius: 40px;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 4px 10px;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    /* slide-up animation for cart */
+    .slide-up-enter-active, .slide-up-leave-active {
+      transition: all 0.6s var(--ease-expo);
+    }
+    .slide-up-enter-from, .slide-up-leave-to {
+      transform: translate(-50%, 100%);
+      opacity: 0;
+    }
+    /* utility */
+    .js-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="min-h-screen bg-[var(--color-bg-canvas)] selection:bg-[var(--color-primary)]/20 overflow-x-hidden pt-32 pb-20">
+      <div class="container-edu">
+        <!-- header unchanged theme -->
+        <div class="mb-20">
+          <span class="text-[10px] uppercase tracking-[0.5em] text-[var(--color-primary)] font-bold block mb-4 js-reveal">The Lifestyle Collection</span>
+          <h1 class="hero-statement mb-6 js-reveal">Design Your <span class="italic text-[var(--color-primary)]">Own</span> Legacy.</h1>
+          <p class="text-xl text-[var(--color-text-muted)] font-light max-w-2xl js-reveal">
+            Pick a blank, choose your color, and let the EduPro emblem sit perfectly. Tailor-made for scholars & innovators.
+          </p>
+        </div>
+
+        <!-- CUSTOMIZABLE PRODUCT GRID (redesigned interaction but identical card style) -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div v-for="item in customizableProducts" :key="item.id" class="edu-card-interactive group flex flex-col p-0 overflow-hidden rounded-2xl js-reveal">
+            <!-- dynamic mockup area: displays selected color + logo overlay -->
+            <div class="aspect-square bg-white relative overflow-hidden">
+              <!-- dynamic product image based on selected color & product type (simulated) -->
+              <img :src="getProductImage(item)" :alt="item.name" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" />
+              <!-- Logo overlay: EduPro emblem placed on merchandise (visible on top of image) -->
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none mix-blend-multiply" v-if="item.showLogoPreview">
+                <div class="bg-white/85 backdrop-blur-sm rounded-full p-2 shadow-md w-14 h-14 flex items-center justify-center">
+                  <i class="fas fa-graduation-cap text-2xl text-[var(--color-primary)]"></i>
+                </div>
+              </div>
+              <!-- price badge (same style) -->
+              <div class="absolute top-4 right-4 bg-[var(--color-secondary)] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest z-10">
+                N${{ item.price }}
+              </div>
+              <!-- logo toggle indicator -->
+              <div class="absolute bottom-3 left-3 z-10" v-if="item.showLogoPreview">
+                <div class="logo-preview-badge"><i class="fas fa-check-circle text-xs"></i> Logo placed</div>
+              </div>
+            </div>
+            
+            <div class="p-8 bg-white flex-grow flex flex-col">
+              <h3 class="font-serif text-2xl text-[var(--color-secondary)] mb-2">{{ item.name }}</h3>
+              <p class="text-sm text-[var(--color-text-muted)] font-light mb-4">{{ item.description }}</p>
+              
+              <!-- Color selection row (available colors for each product) -->
+              <div class="mb-5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] uppercase tracking-wider font-semibold text-[var(--color-text-muted)]">Pick color</span>
+                  <span class="text-xs font-mono text-[var(--color-primary)]">{{ getColorName(item.selectedColor) }}</span>
+                </div>
+                <div class="flex gap-3 flex-wrap">
+                  <div v-for="color in item.availableColors" :key="color.value"
+                       class="color-dot"
+                       :class="{ 'active': item.selectedColor === color.value }"
+                       :style="{ backgroundColor: color.value }"
+                       @click="selectColor(item.id, color.value)">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Logo placement toggle (on/off) with interactive feel -->
+              <div class="flex items-center justify-between mb-5 p-2 bg-[#f8f7f4] rounded-xl">
+                <div class="flex items-center gap-2 text-sm font-medium">
+                  <i class="fas fa-tag"></i>
+                  <span>Place EduPro logo</span>
+                </div>
+                <button @click="toggleLogo(item.id)" 
+                        class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors"
+                        :class="item.showLogoPreview ? 'bg-[var(--color-primary)]' : 'bg-gray-300'">
+                  <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform"
+                        :class="item.showLogoPreview ? 'translate-x-6' : 'translate-x-1'"></span>
+                </button>
+              </div>
+              
+              <!-- Quantity selector (identical to original) -->
+              <div class="flex items-center justify-between mt-auto pt-4 border-t border-[var(--color-border-subtle)]">
+                <div class="flex items-center gap-3">
+                  <button @click="updateQty(item.id, -1)" class="w-8 h-8 rounded-full border border-[var(--color-border-subtle)] hover:bg-[var(--color-primary)] hover:text-white transition-colors">-</button>
+                  <span class="font-display font-bold w-4 text-center">{{ item.quantity }}</span>
+                  <button @click="updateQty(item.id, 1)" class="w-8 h-8 rounded-full border border-[var(--color-border-subtle)] hover:bg-[var(--color-primary)] hover:text-white transition-colors">+</button>
+                </div>
+                <div class="text-xs font-mono text-[var(--color-text-muted)]">each N${{ item.price }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shopping cart bar (same fixed bottom UI, untouched style) -->
+      <Transition name="slide-up">
+        <div v-if="totalItems > 0" class="fixed bottom-10 left-1/2 -translate-x-1/2 w-[90%] max-w-2xl z-50">
+          <div class="bg-[var(--color-secondary)] text-white rounded-3xl p-6 shadow-[0_40px_100px_-20px_rgba(13,27,42,0.4)] border border-white/10 backdrop-blur-md">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div class="text-center md:text-left">
+                <p class="text-[10px] uppercase tracking-[0.3em] opacity-60 mb-1">Designed Items: {{ totalItems }}</p>
+                <h4 class="font-serif text-3xl">Total: <span class="text-[var(--color-primary-light)]">N${{ totalPrice }}</span></h4>
+                <p class="text-[10px] opacity-40 mt-1">*Custom logo placement included</p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+                <button @click="generateWhatsAppMessage(false)" class="px-6 py-4 rounded-xl border border-white/20 hover:bg-white/10 transition-all text-xs uppercase tracking-widest font-bold">
+                  Local Collection
+                </button>
+                <button @click="generateWhatsAppMessage(true)" class="btn-primary bg-[#25D366] hover:bg-[#1da851] border-none text-white !py-4">
+                  <i class="fab fa-whatsapp mr-2 text-lg"></i>
+                  Order with Courier
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </div>
+  </div>
+
+  <script>
+    const { createApp, ref, computed, onMounted, onUnmounted } = Vue;
+
+    createApp({
+      setup() {
+        // ----- Enhanced products: each supports custom color variants + logo toggle (design your own)
+        // Base product catalog with dynamic image mapping per color (simulate realistic mockup)
+        // For hoodie, t-shirt, mug, golf shirt we provide placeholder unsplash + color overlays (via diff image per color)
+        // but for demo: we map different product images based on color to reflect “choose any color”.
+        // Real implementation could use canvas but we keep lightweight & visual.
+        
+        const colorPalette = {
+          black: '#1e1e2a',
+          navy: '#0d1b2a',
+          charcoal: '#36454F',
+          heather_grey: '#9CA3AF',
+          white: '#F9F9F9',
+          cream: '#FFF2DF',
+          forest: '#2C5F2D',
+          burgundy: '#722F37'
+        };
+        
+        // helper to retrieve image based on product id and selected color (visual customization)
+        const getImageForProduct = (productId, colorValue, productType) => {
+          // base images from unsplash (original vibe) but we adapt to color context via filter/ different stock? 
+          // we use high-res unsplash but slight tint shift? easier: we choose distinct but relevant pics based on color mood.
+          // For real-world feel: hoodie, tshirt, mug, golf shirt with color variations (different pics to represent)
+          const colorName = Object.keys(colorPalette).find(k => colorPalette[k] === colorValue) || 'navy';
+          // mapping product-specific color images: ensures each color looks different.
+          if (productId === 1) { // Hoodie
+            if (colorName === 'black') return 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1974&auto=format';
+            if (colorName === 'navy') return 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=1972&auto=format';
+            if (colorName === 'heather_grey') return 'https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=800&auto=format';
+            if (colorName === 'burgundy') return 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800&auto=format';
+            return 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1974';
+          }
+          if (productId === 2) { // Golf Shirt / polo
+            if (colorName === 'white') return 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?q=80&w=1974';
+            if (colorName === 'navy') return 'https://images.unsplash.com/photo-1565084888279-aca2be241f85?w=800';
+            if (colorName === 'forest') return 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=800';
+            return 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?q=80&w=1974';
+          }
+          if (productId === 3) { // T-Shirt
+            if (colorName === 'cream') return 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1974';
+            if (colorName === 'charcoal') return 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=800';
+            if (colorName === 'heather_grey') return 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=800';
+            return 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1974';
+          }
+          if (productId === 4) { // Mug
+            if (colorName === 'white') return 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?q=80&w=2070';
+            if (colorName === 'cream') return 'https://images.unsplash.com/photo-1572119865084-43c285814d63?w=800';
+            if (colorName === 'forest') return 'https://images.unsplash.com/photo-1577937927133-66ef06acdf18?w=800';
+            return 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?q=80&w=2070';
+          }
+          return 'https://images.unsplash.com/placeholder.jpg';
+        };
+        
+        const productsData = [
+          { id: 1, name: 'Signature Hoodie', price: 450, description: 'Premium fleece hoodie, unisex fit. Add EduPro crest.', availableColors: ['#1e1e2a', '#0d1b2a', '#9CA3AF', '#722F37'], defaultColor: '#0d1b2a', baseType: 'hoodie' },
+          { id: 2, name: 'Legacy Golf Shirt', price: 300, description: 'Breathable performance polo with subtle knit texture.', availableColors: ['#F9F9F9', '#0d1b2a', '#2C5F2D'], defaultColor: '#0d1b2a', baseType: 'polo' },
+          { id: 3, name: 'Essential T-Shirt', price: 250, description: 'Soft cotton jersey, regular fit. Signature logo ready.', availableColors: ['#FFF2DF', '#36454F', '#9CA3AF'], defaultColor: '#36454F', baseType: 'tee' },
+          { id: 4, name: 'Innovation Mug', price: 150, description: 'Ceramic, dishwasher safe. EduPro embossed style.', availableColors: ['#F9F9F9', '#FFF2DF', '#2C5F2D'], defaultColor: '#F9F9F9', baseType: 'mug' }
+        ];
+        
+        const customizableProducts = ref(productsData.map(p => ({
+          ...p,
+          quantity: 0,
+          selectedColor: p.defaultColor,
+          showLogoPreview: true,    // default logo visible (design your own)
+          getImage: () => {}        // computed in template
+        })));
+        
+        // get dynamic image URL
+        const getProductImage = (item) => {
+          return getImageForProduct(item.id, item.selectedColor, item.baseType);
+        };
+        
+        const getColorName = (hex) => {
+          const entry = Object.entries(colorPalette).find(([,val]) => val === hex);
+          return entry ? entry[0].replace('_', ' ') : 'custom';
+        };
+        
+        const selectColor = (id, colorHex) => {
+          const prod = customizableProducts.value.find(p => p.id === id);
+          if (prod) prod.selectedColor = colorHex;
+        };
+        
+        const toggleLogo = (id) => {
+          const prod = customizableProducts.value.find(p => p.id === id);
+          if (prod) prod.showLogoPreview = !prod.showLogoPreview;
+        };
+        
+        const updateQty = (id, change) => {
+          const item = customizableProducts.value.find(p => p.id === id);
+          if (item) item.quantity = Math.max(0, item.quantity + change);
+        };
+        
+        const totalItems = computed(() => customizableProducts.value.reduce((acc, p) => acc + p.quantity, 0));
+        const totalPrice = computed(() => customizableProducts.value.reduce((acc, p) => acc + (p.quantity * p.price), 0));
+        
+        const generateWhatsAppMessage = (withCourier) => {
+          const selectedItems = customizableProducts.value
+            .filter(p => p.quantity > 0)
+            .map(p => {
+              const colorLabel = getColorName(p.selectedColor);
+              const logoStatus = p.showLogoPreview ? "✅ Logo placed" : "❌ No logo";
+              return `- ${p.name} (${colorLabel}, ${logoStatus}) x${p.quantity}: N$${p.price * p.quantity}`;
+            })
+            .join('%0A');
+          
+          const courierText = withCourier ? "I would also like to include courier/shipping to my location." : "I will collect locally.";
+          const message = `Hello EduPro LIC! I'd like to place a custom merchandise order%0A%0A${selectedItems}%0A%0A*Total: N$${totalPrice.value}*%0A${courierText}%0A%0A(Each item color & logo preference as selected)`;
+          window.open(`https://wa.me/264814489950?text=${message}`, '_blank');
+        };
+        
+        // GSAP scroll animations (same original reveal, no UI changes)
+        let ctx;
+        onMounted(() => {
+          gsap.registerPlugin(ScrollTrigger);
+          ctx = gsap.context(() => {
+            gsap.utils.toArray('.js-reveal').forEach((el) => {
+              gsap.fromTo(el,
+                { y: 40, autoAlpha: 0 },
+                {
+                  y: 0,
+                  autoAlpha: 1,
+                  duration: 0.7,
+                  ease: 'power4.out',
+                  scrollTrigger: {
+                    trigger: el,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                  }
+                }
+              );
+            });
+          });
+        });
+        onUnmounted(() => {
+          ctx?.revert();
+        });
+        
+        return {
+          customizableProducts,
+          totalItems,
+          totalPrice,
+          updateQty,
+          selectColor,
+          toggleLogo,
+          generateWhatsAppMessage,
+          getProductImage,
+          getColorName
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>

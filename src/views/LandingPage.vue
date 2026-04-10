@@ -1,120 +1,147 @@
 <template>
-    <div>
-        <NavBar />
-        <div class="relative h-screen parallax-container overflow-hidden">
-            <img class="absolute w-full h-full object-cover parallax-background" src="../assets/2.png" alt="Hero Background"/>
-            <div class="hero-overlay absolute inset-0 bg-black opacity-60"></div>
+  <header 
+    ref="heroRef"
+    class="relative h-screen w-full flex items-center justify-center overflow-hidden bg-[var(--color-bg-canvas)]"
+  >
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <img 
+        ref="imageRef"
+        src="../assets/2.png" 
+        alt="Students collaborating on academic research in a professional setting" 
+        class="w-full h-full object-cover scale-110 opacity-20 filter grayscale contrast-125"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-[var(--color-bg-canvas)]/40 via-transparent to-[var(--color-bg-canvas)]"></div>
+    </div>
 
-            <div class="container mx-auto px-4 relative z-10 h-full flex items-center justify-center text-center">
-                <div class="hero-content max-w-4xl text-white transform translate-y-0 opacity-100 transition-transform transition-opacity duration-700 ease-out"
-                     :class="{ 'animate-hero-content': true }">
-                    <h1 class="playfair text-4xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight drop-shadow-lg">
-                        Empowering Academic Success
-                    </h1>
-                    <p class="lora text-lg md:text-xl lg:text-2xl mb-10 opacity-95 drop-shadow">
-                        Upload your assignments, get expert support, and achieve academic excellence with our elite
-                        consultants.
-                    </p>
-                    <router-link to="/new/signup"
-                                 class="cta-button inline-block text-white font-extrabold py-4 px-12 rounded-full text-xl uppercase tracking-wide shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-opacity-75">
-                        Upload Your Work Now
-                    </router-link>
-                </div>
-            </div>
-
-            <div class="absolute bottom-0 left-0 w-full overflow-hidden" style="height: 70px;">
-                <svg class="absolute bottom-0 w-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
-                    <path fill="#ffffff" fill-opacity="1"
-                        d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,261.3C960,256,1056,224,1152,208C1248,192,1344,192,1392,192L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z">
-                    </path>
-                </svg>
-            </div>
+    <div class="container-edu relative z-10 text-center">
+      <div class="max-w-5xl mx-auto">
+        
+        <div class="overflow-hidden mb-6">
+          <span class="hero-accent block text-[10px] uppercase tracking-[0.8em] text-[var(--color-primary)] font-display font-bold">
+            Innovation & Academic Excellence
+          </span>
         </div>
 
-        <AboutSection />
-        <TestmonialSection />
-        <Footer />
+        <h1 class="hero-title hero-statement mb-8 text-[var(--color-secondary)]">
+          Your Future, <br class="hidden md:block" />
+          <span class="italic text-[var(--color-primary)] relative">
+            Deciphered.
+            <svg class="absolute -right-12 -top-4 w-24 h-24 opacity-10 hidden lg:block animate-spin-slow" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 5" />
+            </svg>
+          </span>
+        </h1>
+        
+        <div class="overflow-hidden mb-12">
+          <p class="hero-description font-sans text-xl md:text-2xl text-[var(--color-text-muted)] max-w-2xl mx-auto leading-relaxed font-light">
+            From first-year foundations to postgraduate defense. Expert consultancy for the next generation of <span class="text-[var(--color-secondary)] font-medium">Namibian innovators</span>.
+          </p>
+        </div>
+
+        <div class="hero-actions flex flex-col sm:flex-row gap-8 justify-center items-center">
+          <router-link 
+            to="/new/signup"
+            class="btn-primary group"
+          >
+            Submit for Excellence
+            <i class="fa-solid fa-arrow-right-long ml-3 transform transition-transform group-hover:translate-x-2"></i>
+          </router-link>
+
+          <router-link 
+            to="/programs"
+            class="group text-sm font-display uppercase tracking-widest text-[var(--color-secondary)] flex items-center gap-2 hover:text-[var(--color-primary)] transition-colors"
+          >
+            Explore Programs
+            <span class="w-8 h-[1px] bg-[var(--color-secondary)] group-hover:w-12 group-hover:bg-[var(--color-primary)] transition-all"></span>
+          </router-link>
+        </div>
+      </div>
     </div>
+
+    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-40">
+      <span class="text-[8px] uppercase tracking-[0.4em] rotate-90 mb-8 font-bold">Scroll</span>
+      <div class="w-[1px] h-16 bg-gradient-to-b from-[var(--color-secondary)] to-transparent"></div>
+    </div>
+  </header>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
-import { RouterLink } from 'vue-router'
-import AboutSection from '../components/AboutSection.vue'
-import NavBar from '../components/NavBar.vue'
-import TestmonialSection from '../components/TestmonialSection.vue'
-import Footer from '../components/Footer.vue'
+import { onMounted, ref } from 'vue';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Reactive state
-const isScrolled = ref(false);
-const isMobileMenuOpen = ref(false);
-const navLinks = ref([
-    { name: 'Home', href: '#' },
-    { name: 'Services', href: '#services' },
-    { name: 'About Us', href: '#about' },
-    { name: 'Consultants', href: '#consultants' },
-    { name: 'Contact', href: '#contact' }
-]);
+gsap.registerPlugin(ScrollTrigger);
 
-const services = ref([
-    {
-        title: 'Academic Consulting',
-        description: 'Get personalized guidance from our expert consultants to improve your academic performance.',
-        icon: 'book'
+const heroRef = ref(null);
+const imageRef = ref(null);
+
+onMounted(() => {
+  const tl = gsap.timeline({
+    defaults: { ease: "expo.out", duration: 2 }
+  });
+
+  // 1. Initial Image Zoom-Out (The "Oroya" Entry)
+  tl.to(imageRef.value, {
+    scale: 1,
+    opacity: 0.15,
+    duration: 3,
+  }, 0);
+
+  // 2. Text Reveal sequence
+  tl.from(".hero-accent", {
+    y: 20,
+    opacity: 0,
+    duration: 1.2
+  }, 0.5);
+
+  tl.from(".hero-title", {
+    y: 100,
+    skewY: 7,
+    opacity: 0,
+    stagger: 0.2
+  }, 0.7);
+
+  tl.from(".hero-description", {
+    y: 40,
+    opacity: 0,
+    duration: 1.5
+  }, 1.2);
+
+  tl.from(".hero-actions", {
+    y: 20,
+    opacity: 0,
+    duration: 1.2
+  }, 1.5);
+
+  // 3. Scroll-Based Parallax for the Background
+  gsap.to(imageRef.value, {
+    scrollTrigger: {
+      trigger: heroRef.value,
+      start: "top top",
+      end: "bottom top",
+      scrub: true
     },
-    // ... Add other services
-]);
-
+    y: 150,
+    scale: 1.2
+  });
+});
 </script>
 
----
-
 <style scoped>
-.parallax-container {
-    perspective: 1px;
-    transform-style: preserve-3d;
+.animate-spin-slow {
+  animation: spin 12s linear infinite;
 }
 
-.parallax-background {
-    transform: translateZ(-1px) scale(2);
-    /* Adjust scale for desired effect */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-/* This targets the hero content for an initial animation */
-@keyframes fadeInSlideUp {
-    from {
-        opacity: 0;
-        transform: translateY(50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+/* Ensure font clarity for Awwwards inspection */
+.hero-statement {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-
-.animate-hero-content {
-    animation: fadeInSlideUp 1.2s ease-out forwards;
-    animation-delay: 0.3s; /* Delay to let background settle */
-}
-
-/* Enhancements for the CTA button */
-.cta-button {
-    transition: all 0.3s ease-in-out;
-    /* Use theme colors for gradient */
-    background: linear-gradient(to right, var(--color-secondary), var(--color-primary));
-}
-
-.cta-button:hover {
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    transform: translateY(-5px) scale(1.02);
-}
-
-.cta-button:focus {
-    outline: none;
-    /* Use theme secondary color for focus ring */
-    box-shadow: 0 0 0 4px var(--color-secondary);
-}
-
-/* You can remove the commented out section about :root and custom colors now,
-   as your @theme block handles the variables directly. */
 </style>

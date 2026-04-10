@@ -1,0 +1,1 @@
+import{E as e}from"./ErrorPages-CpDeYjAk.js";import{q as r,b as t}from"./index-CX5OApA0.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";const p={__name:"500",setup(o){return(n,a)=>(t(),r(e,{code:"500",message:"Internal Server Error",description:"The server encountered an unexpected condition that prevented it from fulfilling the request."}))}};export{p as default};

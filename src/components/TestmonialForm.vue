@@ -212,8 +212,6 @@ const submitTestimonial = async () => {
 };
 </script>
 
----
-
 <style scoped>
 /* Theme colors from your provided @theme block */
 :root {

@@ -50,7 +50,7 @@
               <svg class="w-4 h-4 mr-2 text-secondary-color" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
               </svg>
-              <a href="mailto:info@eduprowriter.co" class="hover:text-primary-color transition-colors">info@eduprowriter.co</a>
+              <a href="mailto:info@eduprolic.com" class="hover:text-primary-color transition-colors">info@eduprolic.com</a>
             </li>
           </ul>
         </div>
@@ -108,7 +108,7 @@ const socialMedia = ref([
   // Add similar components for Twitter, LinkedIn, Instagram
 ]);
 
-const developerPhoneNumber = '264813540304';
+const developerPhoneNumber = '264858140709';
 const whatsappMessage = encodeURIComponent('I got your number via the EduPro website, I want to talk about your service.');
 
 const whatsappDeveloperLink = computed(() => {

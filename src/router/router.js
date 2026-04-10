@@ -91,7 +91,15 @@ const router = createRouter({
       name: 'terms',
       component: () => import('@/views/TermsService.vue'),
     },
-  ]
+  ],
+  scrollBehavior(to, from, savedPosition){
+    if (savedPosition) return savedPosition
+    if(to.hash) return { el: to.hash, behavior: 'smooth'}
+
+    return {
+      left:0, top: 0, behavior: 'smooth'
+    }
+  }
 })
 
 router.beforeEach(async (to, from, next) => {

@@ -1,39 +1,100 @@
 <template>
-    <!-- Full Width Commitment Section -->
-    <div
-        class="mt-12 bg-gray-50 text-[#825E3F] rounded-xl p-8 md:p-12 shadow-2xl hover:shadow-3xl transition-all duration-300 z-10 group">
-        <div class="max-w-4xl mx-auto text-center">
-            <!-- Decorative Icon Container -->
-            <div class="mb-6 flex justify-center">
-                <div class="bg-[#825E3F] bg-opacity-20 p-4 rounded-full group-hover:bg-opacity-30 transition-colors">
-                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                </div>
-            </div>
+  <section class="relative py-24 overflow-hidden">
+    <div class="container-edu">
+      <div class="relative bg-[var(--color-secondary)] rounded-[40px] p-10 md:p-20 shadow-premium group overflow-hidden">
+        
+        <div class="absolute top-0 right-0 w-96 h-96 bg-[var(--color-primary)] opacity-[0.03] rounded-full -translate-y-1/2 translate-x-1/3 blur-3xl group-hover:opacity-[0.07] transition-opacity duration-1000"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 border border-[var(--color-primary)] opacity-5 rounded-full -translate-x-1/2 translate-y-1/2 animate-spin-slow"></div>
 
-            <h3 class="playfair text-3xl md:text-5xl text-[#825E3F] font-bold mb-6">
-                Our Core Commitment
-                <span class="block w-16 h-1 bg-red mt-4 mx-auto rounded-full group-hover:w-24 transition-all"></span>
-            </h3>
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+          
+          <div class="flex items-center justify-center gap-4 mb-10 js-reveal">
+            <div class="w-8 h-[1px] bg-[var(--color-primary)]"></div>
+            <span class="text-[10px] uppercase tracking-[0.5em] text-[var(--color-primary-light)] font-bold">
+              Our Core Commitment
+            </span>
+            <div class="w-8 h-[1px] bg-[var(--color-primary)]"></div>
+          </div>
 
-            <div class="space-y-6">
-                <p
-                    class="lora text-lg md:text-xl text-justify text-gray-500 leading-relaxed opacity-95 max-w-3xl mx-auto">
-                    At EduPro, we bridge academic excellence with community empowerment. Through
-                    innovative solutions and personalized support, we equip learners at all levels
-                    with skills for success while fostering digital citizenship and career readiness
-                    in underserved communities.
-                </p>
+          <h2 class="font-serif text-4xl md:text-6xl text-white mb-10 leading-[1.1] js-reveal">
+            Bridging Excellence with <br/>
+            <span class="italic text-[var(--color-primary-light)]">Community Empowerment</span>
+          </h2>
 
-                <!-- Decorative Elements -->
-                <div class="flex justify-center space-x-2">
-                    <div class="w-3 h-3 bg-white bg-opacity-30 rounded-full animate-pulse"></div>
-                    <div class="w-3 h-3 bg-white bg-opacity-30 rounded-full animate-pulse delay-100"></div>
-                    <div class="w-3 h-3 bg-white bg-opacity-30 rounded-full animate-pulse delay-200"></div>
-                </div>
-            </div>
+          <div class="relative px-4 md:px-12 js-reveal">
+            <span class="absolute -top-6 -left-2 text-7xl font-serif text-[var(--color-primary)] opacity-20">“</span>
+            
+            <p class="font-sans text-lg md:text-2xl text-white/80 font-light leading-relaxed tracking-wide">
+              At <span class="text-white font-medium">EduPro</span>, we bridge academic excellence with community empowerment. 
+              Through innovative solutions and personalized support, we equip learners at all levels with 
+              the critical skills for success, while fostering 
+              <span class="text-[var(--color-primary-light)] italic">digital citizenship</span> and 
+              <span class="text-[var(--color-primary-light)] italic">career readiness</span> in Namibia.
+            </p>
+
+            <span class="absolute -bottom-12 -right-2 text-7xl font-serif text-[var(--color-primary)] opacity-20 rotate-180">“</span>
+          </div>
+
+          <div class="mt-16 flex flex-col items-center js-reveal">
+            <div class="w-px h-12 bg-gradient-to-b from-[var(--color-primary)] to-transparent mb-6"></div>
+            <p class="font-display text-[10px] uppercase tracking-[0.4em] text-white/40">
+              The EduPro Learning & Innovation Center
+            </p>
+          </div>
         </div>
+      </div>
     </div>
+  </section>
 </template>
+
+<script setup>
+import { onMounted, onUnmounted } from 'vue'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
+
+let ctx
+
+onMounted(() => {
+  ctx = gsap.context(() => {
+    gsap.utils.toArray('.js-reveal').forEach((el) => {
+      gsap.fromTo(
+        el,
+        { y: 40, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 1.2,
+          ease: 'power4.out',
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse'
+          }
+        }
+      )
+    })
+  })
+})
+
+onUnmounted(() => {
+  ctx?.revert()
+})
+</script>
+
+<style scoped>
+.animate-spin-slow {
+  animation: spin 30s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.shadow-premium {
+  box-shadow: 0 50px 100px -20px rgba(13, 27, 42, 0.3);
+}
+</style>

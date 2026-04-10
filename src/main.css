@@ -1,0 +1,167 @@
+/** @file main.css */
+@import "tailwindcss";
+
+@theme {
+  /* --- EduPro Core Brand Palette --- */
+  /* Primary: The 'PRO' Excellence (Gold/Brownish) */
+  --color-primary: #8E6E4E;
+  --color-primary-light: #C5A059;
+  --color-primary-dark: #6B5239;
+
+  /* Secondary: The 'EDU' Authority (Navy) */
+  --color-secondary: #0D1B2A;
+  --color-secondary-soft: #1B263B;
+
+  /* Accent: The Innovation Spark */
+  --color-accent: #C5A059;
+  --color-accent-pale: #E5E1DA;
+
+  /* UI Surfaces: Editorial & Modern */
+  --color-bg-canvas: #FCFAF7; /* Premium Paper Tone */
+  --color-surface: #FFFFFF;
+  --color-text-base: #1A1A1A;
+  --color-text-muted: #575757;
+  --color-border-subtle: rgba(13, 27, 42, 0.08);
+
+  /* --- Typography: Awwwards Selection --- */
+  /* Serif for Narrative, Sans for UI/Data */
+  --font-serif: "Playfair Display", serif;
+  --font-display: "Outfit", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* --- Motion Tokens (Awwwards Secret Sauce) --- */
+  /* Custom Bezier Curves for "Weightless" transitions */
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  
+  --transition-speed-slow: 1.2s;
+  --transition-speed-base: 0.6s;
+}
+
+/* --- Base Enhancements --- */
+@layer base {
+  html {
+    @apply antialiased scroll-smooth selection:bg-[var(--color-primary)] selection:text-white;
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-base);
+  }
+
+  body {
+    @apply font-sans leading-relaxed overflow-x-hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, .heading-serif {
+    @apply font-serif font-medium tracking-tight leading-[1.1];
+  }
+}
+
+/* --- High-Performance Component Layer --- */
+@layer components {
+  
+  /* Layout: The Editorial Container */
+  .container-edu {
+    @apply max-w-7xl mx-auto px-6 md:px-12 lg:px-16;
+  }
+
+  /* Interaction: The "Gold" Primary Button */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center px-8 py-4 
+           bg-[var(--color-primary)] text-white font-display text-sm uppercase tracking-widest 
+           overflow-hidden transition-all duration-500 ease-[var(--ease-expo)]
+           hover:bg-[var(--color-secondary)] hover:-translate-y-1 active:scale-95;
+  }
+
+  /* Secondary Outline: The "Navy" Authority */
+  .btn-secondary {
+    @apply px-8 py-4 border border-[var(--color-secondary)] text-[var(--color-secondary)]
+           font-display text-sm uppercase tracking-widest transition-all duration-300
+           hover:bg-[var(--color-secondary)] hover:text-white;
+  }
+
+  /* The "Oroya" Card Effect: Deep Depth */
+  .edu-card-interactive {
+    @apply bg-white border border-[var(--color-border-subtle)] p-10
+           transition-all duration-700 ease-[var(--ease-expo)]
+           hover:border-[var(--color-primary)] hover:shadow-[0_40px_80px_-20px_rgba(13,27,42,0.1)];
+  }
+
+  /* Narrative Typography: Large Hero Text */
+  .hero-statement {
+    @apply font-serif text-5xl md:text-7xl lg:text-8xl text-[var(--color-secondary)];
+  }
+
+  /* --- The Editorial Input Field --- */
+ /* keep this */
+.input-field {
+  @apply w-full px-6 py-5 bg-white border border-[var(--color-border-subtle)] 
+         rounded-xl font-sans text-base text-[var(--color-secondary)]
+         placeholder:text-[var(--color-text-muted)]/50
+         transition-all duration-500 ease-[var(--ease-expo)]
+         outline-none ring-0;
+}
+
+/* replace this block */
+.textarea-field {
+  @apply w-full px-6 py-4 bg-white border border-[var(--color-border-subtle)] 
+         rounded-xl font-sans text-base text-[var(--color-secondary)]
+         placeholder:text-[var(--color-text-muted)]/50
+         transition-all duration-500 ease-[var(--ease-expo)]
+         outline-none ring-0 min-h-[120px] resize-none;
+}
+
+  /* Interaction: Refined focus and hover */
+  .input-field:hover {
+    @apply border-[var(--color-primary-light)] bg-[var(--color-bg-canvas)];
+  }
+
+  .input-field:focus {
+    @apply border-[var(--color-primary)] bg-white shadow-[0_10px_30px_-15px_rgba(142,110,78,0.2)];
+    transform: translateY(-2px);
+  }
+
+  /* --- The Custom Select (EduPro Authority) --- */
+  .select-custom {
+    @apply appearance-none cursor-pointer pr-12;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238E6E4E'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1.5rem center;
+    background-size: 1.25rem;
+  }
+
+  /* --- Labels & Labels Overlays --- */
+  .input-label {
+    @apply block text-[10px] uppercase tracking-[0.3em] font-display font-bold 
+           text-[var(--color-primary)] mb-2 ml-1;
+  }
+}
+
+/* --- Utility Animations (GSAP Compatible) --- */
+@layer utilities {
+  /* Initial hidden state for GSAP Reveal animations */
+  .js-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  /* Custom Scrollbar to match Logo Gold */
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-[var(--color-bg-canvas)];
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[var(--color-primary)] rounded-full transition-colors hover:bg-[var(--color-secondary)];
+  }
+
+  /* Image Reveal Effect: Inspired by Oroya.fr */
+  .img-reveal-wrapper {
+    @apply relative overflow-hidden;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path var(--transition-speed-slow) var(--ease-expo);
+  }
+  .img-reveal-wrapper.active {
+    clip-path: inset(0 0 0 0);
+  }
+}
