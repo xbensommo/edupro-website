@@ -2,7 +2,7 @@
     <!-- Hero Section -->
     <div class="relative h-screen parallax overflow-hidden">
         <!-- ... (keep the original SVG background) -->
-        <img class="absolute w-full h-full" src="../assets/2.png" />
+        <img class="absolute w-full h-full" src="../assets/2.jpg" />
         <div class="hero-overlay absolute inset-0"></div>
 
         <div class="container mx-auto px-4 relative z-1 h-full flex items-center">

@@ -5,7 +5,7 @@
       <img 
         ref="parallaxBg"
         class="w-full h-full object-cover scale-110 filter grayscale contrast-[1.1] opacity-15" 
-        src="../../assets/2.png" 
+        src="../../assets/2.jpg" 
         alt="EduPro Learning and Innovation Center"
       />
       <div class="absolute inset-0 bg-gradient-to-b from-[var(--color-bg-canvas)] via-transparent to-[var(--color-bg-canvas)]"></div>
@@ -43,10 +43,10 @@
             <i class="fa-brands fa-whatsapp ml-3 transition-transform group-hover:-translate-y-1"></i>
           </router-link>
 
-          <button class="flex items-center gap-3 text-xs uppercase tracking-widest font-display text-[var(--color-secondary)] group">
+          <router-link to="/services" class="flex items-center gap-3 text-xs uppercase tracking-widest font-display text-[var(--color-secondary)] group">
             <span class="w-8 h-[1px] bg-[var(--color-secondary)] group-hover:w-12 transition-all"></span>
             Explore Services
-          </button>
+          </router-link>
         </div>
       </div>
     </div>

@@ -108,95 +108,100 @@
       </p>
     </div>
 
-  <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
-  <div
-    v-for="(member, index) in teamMembers"
-    :key="member.name + member.role"
-    class="reveal-scroll group p-8 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-canvas)] hover:bg-white transition-all duration-500"
-    :style="{ transitionDelay: `${index * 120}ms` }"
-  >
-    <div class="w-14 h-14 rounded-full overflow-hidden bg-[var(--color-secondary)] mb-6">
-      <img
-        :src="member.image"
-        :alt="member.name"
-        class="w-full h-full object-cover object-center"
-      />
-    </div>
-
-    <p class="text-[var(--color-primary)] text-[10px] font-bold uppercase tracking-widest mb-2">
-      {{ member.role }}
-    </p>
-
-    <h3 class="font-serif text-2xl text-[var(--color-secondary)] leading-tight">
-      {{ member.name }}
-    </h3>
-
-    <p
-      v-if="member.qualification"
-      class="text-sm text-[var(--color-secondary)]/80 mt-3 font-medium"
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10">
+    <div
+      v-for="(member, index) in teamMembers"
+      :key="member.name + member.role"
+      class="reveal-scroll group flex flex-col overflow-hidden rounded-[2rem] border border-[var(--color-border-subtle)] bg-white hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all duration-700"
+      :style="{ transitionDelay: `${index * 120}ms` }"
     >
-      {{ member.qualification }}
-    </p>
-
-    <p class="text-sm text-[var(--color-text-muted)] mt-4 font-light leading-relaxed">
-      {{ member.coverage }}
-    </p>
-
-    <!-- LinkedIn -->
-    <div v-if="member.linkedin" class="mt-5">
-      <a
-        :href="member.linkedin"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          class="w-4 h-4"
-        >
-          <path
-            d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3A2.03 2.03 0 0 0 3.2 5.03c0 1.1.9 2.03 2.02 2.03h.03a2.03 2.03 0 1 0 0-4.06ZM20.8 12.84c0-3.46-1.85-5.07-4.32-5.07-1.99 0-2.88 1.1-3.38 1.87V8.5H9.72c.04.75 0 11.5 0 11.5h3.38v-6.42c0-.34.02-.67.12-.91.27-.67.88-1.37 1.9-1.37 1.34 0 1.88 1.03 1.88 2.53V20H20.8v-7.16Z"
-          />
-        </svg>
-        <span>LinkedIn Profile</span>
-      </a>
-    </div>
-
-    <!-- Certifications -->
-    <div v-if="member.certifications?.length" class="mt-5">
-      <p class="text-[10px] uppercase tracking-[0.28em] text-[var(--color-primary)] font-bold mb-3">
-        Certifications
-      </p>
-      <div class="flex flex-wrap gap-2">
-        <span
-          v-for="cert in member.certifications"
-          :key="cert"
-          class="px-3 py-1 rounded-full text-xs border border-[var(--color-border-subtle)] text-[var(--color-secondary)] bg-white/60"
-        >
-          {{ cert }}
-        </span>
+      <div class="relative w-full aspect-[4/5] overflow-hidden bg-[var(--color-secondary)]">
+        <img
+          :src="member.image"
+          :alt="member.name"
+          class="w-full h-full object-cover object-top scale-100 group-hover:scale-110 transition-transform duration-1000 ease-out"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-secondary)]/20 to-transparent opacity-60"></div>
+        
+        <div class="absolute bottom-6 left-6">
+          <span class="px-4 py-2 bg-white/90 backdrop-blur-md rounded-full text-[6.8px] font-bold uppercase tracking-[0.2em] text-[var(--color-secondary)] shadow-sm">
+            {{ member.role }}
+          </span>
+        </div>
       </div>
-    </div>
 
-    <!-- Professional / Memberships -->
-    <div v-if="member.professional?.length" class="mt-5">
-      <p class="text-[10px] uppercase tracking-[0.28em] text-[var(--color-primary)] font-bold mb-3">
-        Professional
-      </p>
-      <div class="flex flex-wrap gap-2">
-        <span
-          v-for="item in member.professional"
-          :key="item"
-          class="px-3 py-1 rounded-full text-xs border border-[var(--color-border-subtle)] text-[var(--color-secondary)] bg-[var(--color-bg-canvas)]"
-        >
-          {{ item }}
-        </span>
+      <div class="p-8 md:p-10 flex flex-col flex-grow">
+        <h3 class="font-serif text-3xl text-[var(--color-secondary)] leading-tight mb-2">
+          {{ member.name }}
+        </h3>
+
+        <div v-if="member.qualification?.length" class="flex flex-wrap gap-2 mb-4">
+          <span
+            v-for="qua in member.qualification"
+            :key="qua"
+            class="text-[10px] font-bold uppercase tracking-widest text-[var(--color-primary)]"
+          >
+            {{ qua }}<span class="last:hidden ml-1 opacity-30 text-[var(--color-secondary)]">•</span>
+          </span>
+        </div>
+
+        <p class="text-sm text-[var(--color-text-muted)] font-light leading-relaxed mb-8">
+          {{ member.coverage }}
+        </p>
+
+        <div class="w-full h-[1px] bg-[var(--color-border-subtle)] mb-8 mt-auto"></div>
+
+        <div class="space-y-6">
+          <div v-if="member.certifications?.length">
+            <p class="text-[9px] uppercase tracking-[0.3em] text-[var(--color-secondary)]/40 font-bold mb-3">
+              Certifications
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span
+                v-for="cert in member.certifications"
+                :key="cert"
+                class="px-3 py-1 rounded-md text-[10px] border border-[var(--color-border-subtle)] text-[var(--color-secondary)] bg-[var(--color-bg-canvas)]"
+              >
+                {{ cert }}
+              </span>
+            </div>
+          </div>
+
+          <div v-if="member.professional?.length">
+            <p class="text-[9px] uppercase tracking-[0.3em] text-[var(--color-secondary)]/40 font-bold mb-3">
+              Professional Body
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span
+                v-for="item in member.professional"
+                :key="item"
+                class="px-3 py-1 rounded-md text-[10px] border border-[var(--color-border-subtle)] text-[var(--color-secondary)] bg-[var(--color-bg-canvas)]"
+              >
+                {{ item }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div v-if="member.linkedin" class="mt-8">
+          <a
+            :href="member.linkedin"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] font-bold text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors group/link"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+            <span>Connect on LinkedIn</span>
+            <span class="w-0 group-hover/link:w-6 h-[1px] bg-[var(--color-primary)] transition-all duration-500"></span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
-</div>
+
 </div>
 </section>
 
@@ -304,7 +309,7 @@
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import { useHead } from '@unhead/vue';
   import { teamMembers } from '@/data/teamMembers'
-  import bgImage from '@/assets/bg.png'
+  import bgImage from '@/assets/bg.jpg'
 
 
   useHead({

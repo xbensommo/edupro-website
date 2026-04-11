@@ -2,8 +2,10 @@
 	<div>
 		<Hero />
 		<Service />
-		<!-- <Commitment /> -->
+		
 		<Products />
+
+		<Commitment /> 
 	</div>
 </template>
 
@@ -11,5 +13,5 @@
 	import Hero from './PublicPage.vue'
 	import Service from '@/components/ServiceSection.vue'
 	import Products from '@/components/ProductView.vue'
-	/*import Commitment from '@/components/Commitment.vue'*/
+	import Commitment from './Reviews.vue'
 </script>

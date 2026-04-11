@@ -8,7 +8,7 @@
     <section class="py-20 bg-white relative">
       <!-- Desktop Background -->
       <div class="hidden md:block absolute inset-0 z-0 overflow-hidden">
-        <img src="./../assets/males.png" alt="About Us" class="w-full h-full object-cover rounded-lg shadow-xl">
+        <img src="./../assets/males.jpg" alt="About Us" class="w-full h-full object-cover rounded-lg shadow-xl">
         <div
           class="absolute bottom-6 right-6 bg-primary-color p-6 rounded-lg text-[#e5e9f0] playfair text-2xl shadow-lg">
           5+ Years Experience
@@ -19,7 +19,7 @@
         <!-- Mobile Image -->
         <div class="md:hidden">
           <div class="relative w-full h-full mb-12">
-            <img src="./../assets/males.png" alt="About Us" class="rounded-lg shadow-xl w-full">
+            <img src="./../assets/males.jpg" alt="About Us" class="rounded-lg shadow-xl w-full">
             <div
               class="absolute -bottom-6 -right-6 bg-primary-color p-6 rounded-lg text-[#e5e9f0] playfair text-2xl shadow-lg">
               5+ Years Experience

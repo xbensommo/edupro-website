@@ -13,8 +13,8 @@ watch(() => route.path, () => { closeMobileMenu(); });
 
 const navLinks = [
   { name: 'Our Team', href: '/our-legacy' },
-  { name: 'Products', href: '/products' },
-  /*{ name: 'Booking', href: '/booking' },*/
+  { name: 'Merchandise', href: '/products' },
+  { name: 'Services', href: '/services' },
 ];
 
 const handleScroll = () => { isScrolled.value = window.scrollY > 30; };

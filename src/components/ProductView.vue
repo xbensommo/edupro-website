@@ -21,7 +21,7 @@
           data-aos-delay="100" 
           class="font-serif text-5xl md:text-7xl text-[var(--color-secondary)] mb-6 leading-[1.1]"
         >
-          Wear the <span class="italic text-[var(--color-primary)]">Legacy.</span>
+          Official EduPro <span class="italic text-[var(--color-primary)]">branded apparel.</span>
         </h2>
         
         <p 
@@ -29,8 +29,7 @@
           data-aos-delay="200" 
           class="text-lg md:text-xl text-[var(--color-text-muted)] font-light leading-relaxed max-w-2xl mx-auto"
         >
-          Official EduPro branded apparel. Designed with minimal elegance and crafted for the academic elite. 
-          Available exclusively on order.
+           Available exclusively on order.
         </p>
       </div>
 
@@ -43,13 +42,13 @@
         >
           <div class="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden bg-white mb-8 border border-[var(--color-border-subtle)] shadow-sm group-hover:shadow-[0_40px_80px_-20px_rgba(13,27,42,0.08)] transition-all duration-700">
             <img 
-              src="./../assets/female_t_shirt.png" 
+              src="./../assets/female_t_shirt.jpg" 
               alt="EduPro Essential T-Shirt" 
               class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-1000 ease-[var(--ease-expo)]"
             />
             
             <div class="absolute bottom-6 right-6 bg-white/90 backdrop-blur-md text-[var(--color-secondary)] border border-[var(--color-border-subtle)] text-[10px] font-display font-bold px-4 py-2 rounded-full uppercase tracking-widest shadow-lg">
-              N$250
+              From N$250
             </div>
           </div>
           
@@ -60,14 +59,13 @@
               Premium soft cotton crew neck featuring the primary EduPro badge. Perfect for campus representation and casual study sessions.
             </p>
             
-            <a 
-              :href="whatsappLink('Essential T-Shirt', 250)" 
+            <router-link  
+              to="/products" 
               target="_blank" 
               class="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-[var(--color-border-subtle)] text-xs uppercase tracking-widest font-display font-bold text-[var(--color-secondary)] hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white transition-all duration-500"
             >
-              Order via WhatsApp
-              <i class="fab fa-whatsapp text-sm"></i>
-            </a>
+              View More
+            </router-link>
           </div>
         </div>
 
@@ -78,13 +76,13 @@
         >
           <div class="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden bg-white mb-8 border border-[var(--color-border-subtle)] shadow-sm group-hover:shadow-[0_40px_80px_-20px_rgba(13,27,42,0.08)] transition-all duration-700">
             <img 
-              src="../assets/sommo.png" 
+              src="../assets/sommo.jpg" 
               alt="EduPro Premium Hoodie" 
               class="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-1000 ease-[var(--ease-expo)]"
             />
             
             <div class="absolute bottom-6 right-6 bg-white/90 backdrop-blur-md text-[var(--color-secondary)] border border-[var(--color-border-subtle)] text-[10px] font-display font-bold px-4 py-2 rounded-full uppercase tracking-widest shadow-lg">
-              N$450
+             From N$450
             </div>
           </div>
           
@@ -95,14 +93,13 @@
               Heavyweight branded winter jersey. Designed for comfort during late-night research, featuring a durable front pocket and hood.
             </p>
             
-            <a 
-              :href="whatsappLink('Premium Hoodie', 450)" 
+            <router-link  
+              to="/products" 
               target="_blank" 
               class="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-[var(--color-border-subtle)] text-xs uppercase tracking-widest font-display font-bold text-[var(--color-secondary)] hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white transition-all duration-500"
             >
-              Order via WhatsApp
-              <i class="fab fa-whatsapp text-sm"></i>
-            </a>
+              View More
+            </router-link>
           </div>
         </div>
 
