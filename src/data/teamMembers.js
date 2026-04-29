@@ -16,7 +16,7 @@ export const teamMembers = [
     initials: 'S.M',
     role: 'Secretary / Client Support Coordinator',
     qualification: ['B.BA in Human Resources Management (Honours)'],
-    image: new URL('@/assets/Sharon.jpg', import.meta.url).href,
+    image: new URL('@/assets/Sharon1.jpg', import.meta.url).href,
     coverage:
       'Client communication, inquiries, bookings, scheduling, follow-up, WhatsApp coordination, and general client support.',
     /*linkedin: 'https://www.linkedin.com/in/sharon-example',

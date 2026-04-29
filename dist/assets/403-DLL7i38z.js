@@ -1,1 +1,0 @@
-import{E as e}from"./ErrorPages-uO-Cd3e8.js";import{q as o,b as r}from"./index-CoUGg847.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";const n={__name:"403",setup(t){return(a,s)=>(r(),o(e,{code:"403",message:"Forbidden",description:"You are not authorized to access this page."}))}};export{n as default};

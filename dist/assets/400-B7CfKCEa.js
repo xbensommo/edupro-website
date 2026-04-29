@@ -1,1 +1,0 @@
-import{E as e}from"./ErrorPages-uO-Cd3e8.js";import{q as r,b as t}from"./index-CoUGg847.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";const m={__name:"400",setup(s){return(a,o)=>(t(),r(e,{code:"400",message:"Bad Request",description:"The server can't understand the request."}))}};export{m as default};

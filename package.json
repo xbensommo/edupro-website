@@ -5,14 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite-ssg build",
     "preview": "vite preview",
     "deploy:hosting": "firebase deploy --only hosting --target edupro-writer",
-    "deploy:full": "firebase deploy --target edupro-writer"
+    "deploy:full": "firebase deploy --target edupro-writer",
+    "sitemap": "node sitemap.js && vite-ssg build"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.7.1",
-    "@headlessui/vue": "^1.7.23",
     "@tailwindcss/vite": "^4.1.7",
     "@unhead/vue": "^2.1.13",
     "@xbensommo/shard-provider": "^2.2.3",
@@ -26,6 +26,7 @@
     "tailwindcss": "^4.1.17",
     "uuid": "^11.1.0",
     "vite": "^7.2.4",
+    "vite-ssg": "^28.3.0",
     "vue": "^3.5.24",
     "vue-router": "^4.6.3",
     "vue-sonner": "^2.0.9",

@@ -116,7 +116,7 @@
       class="reveal-scroll group flex flex-col overflow-hidden rounded-[2rem] border border-[var(--color-border-subtle)] bg-white hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all duration-700"
       :style="{ transitionDelay: `${index * 120}ms` }"
     >
-      <div class="relative w-full aspect-[4/5] overflow-hidden bg-[var(--color-secondary)]">
+      <div class="relative w-full aspect-[5/5] overflow-hidden bg-[var(--color-secondary)]">
         <img
           :src="member.image"
           :alt="member.name"

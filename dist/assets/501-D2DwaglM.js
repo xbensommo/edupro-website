@@ -1,1 +1,0 @@
-import{E as e}from"./ErrorPages-uO-Cd3e8.js";import{q as r,b as o}from"./index-CoUGg847.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";const p={__name:"501",setup(t){return(s,a)=>(o(),r(e,{code:"501",message:"Not Implemented",description:"The server doesn't recognize the request method"}))}};export{p as default};

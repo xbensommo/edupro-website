@@ -1,55 +1,76 @@
-import { createApp } from 'vue';
-import { createPinia } from 'pinia';
-import { createHead } from '@unhead/vue/client';
-import { permissionDirective } from './directives/permission';
-import router from './router';
-import App from './App.vue';
-import './main.css';
+// src/main.js
+/** @file src/main.js */
 
-import '@fortawesome/fontawesome-free/css/all.min.css';
+import { ViteSSG } from 'vite-ssg'
+import { createPinia } from 'pinia'
+import App from './App.vue'
+import {
+  routes,
+  getPrerenderRoutes,
+  appRouterSettings, scrollBehavior
+} from '@/router'
+import { installEnterpriseRouterGuards } from '@/packages'
+import { permissionDirective } from './directives/permission'
+import './main.css'
+import '@fortawesome/fontawesome-free/css/all.min.css'
 
-const app = createApp(App);
+export const createApp = ViteSSG(
+  App,
+  { routes, scrollBehavior },
+  ({ app, router }) => {
+    const pinia = createPinia()
+
+    app.use(pinia)
+    app.directive('permission', permissionDirective)
+
+    installEnterpriseRouterGuards(router, {
+      settings: appRouterSettings,
+      adapters: {
+        loading(store, isLoading) {
+          if (store && 'isLoading' in store) {
+            store.isLoading = isLoading
+          }
+        },
+      },
+    })
+
+    /**
+     * Vue runtime error handler.
+     * Client only because redirecting to /500 is browser behavior.
+     */
+    app.config.errorHandler = () => {
+      if (!import.meta.env.SSR) {
+        router.push({
+          name: '500',
+          query: {
+            message: 'Application Crash',
+            reason: 'A critical rendering error occurred.',
+          },
+        })
+      }
+    }
+
+    /**
+     * Global unhandled promise rejection handler.
+     * Client only.
+     */
+    if (!import.meta.env.SSR) {
+      window.addEventListener('unhandledrejection', () => {
+        router.push({
+          name: '500',
+          query: {
+            message: 'Server Error',
+            reason: 'Our systems are experiencing a technical issue.',
+          },
+        })
+      })
+    }
+  },
+)
 
 /**
- * 1. Vue-Level Error Handler
- * Catches errors during component render, watchers, and lifecycle hooks.
+ * Routes to prerender at build time.
  */
-app.config.errorHandler = (err, instance, info) => {
-  console.error('Vue Global Error:', err, info);
-
-  router.push({
-    name: '500',
-    query: {
-      message: 'Application Crash',
-      reason: 'A critical rendering error occurred. Our team has been notified.',
-    },
-  });
-};
-
-/**
- * 2. Async/Promise Error Handler
- * Catches unhandled rejections (e.g., failed Firestore shards or Auth timeouts).
- */
-window.addEventListener('unhandledrejection', (event) => {
-  console.error('Unhandled Promise Rejection:', event.reason);
-
-  router.push({
-    name: '500',
-    query: {
-      message: 'Server Error',
-      reason: 'Our systems are experiencing a hiccup.',
-    },
-  });
-});
-
-const head = createHead();
-
-app.use(createPinia());
-app.use(head);
-
-// Register the global directive as v-permission
-app.directive('permission', permissionDirective);
-
-app.use(router);
-
-app.mount('#app');
+export async function includedRoutes() {
+  return getPrerenderRoutes()
+}

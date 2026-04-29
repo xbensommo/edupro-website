@@ -1,0 +1,1 @@
+import{E as o}from"./ErrorPages-DSnjde2D.js";import{q as e,b as r}from"./app-BMbCJYk3.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";const i={__name:"404",setup(a){return(t,s)=>(r(),e(o,{code:"404",message:"Page Not Found",description:"The page you are looking is no longer with us"}))}};export{i as default};
