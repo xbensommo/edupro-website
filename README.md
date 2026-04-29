@@ -70,3 +70,4 @@ edupro-cc/
 ├── vite.config.js
 └── README.md
 "# edupro-2025" 
+"# edupro-website" 
